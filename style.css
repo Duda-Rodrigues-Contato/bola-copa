@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+h1,
+h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0.7;
+}
+
+.cena {
+    position: relative;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.bola {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    position: relative;
+    /* sombra interna para dar volume */
+    box-shadow:
+        inset -18px -18px 40px rgba(0, 0, 0, 0.35),
+        inset 8px 8px 20px rgba(255, 255, 255, 0.18);
+}
+
+/* SVG da bola ocupa 100% do container */
+.bola svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+}
+
+/* sombra no chão */
+.sombra {
+    width: 120px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    filter: blur(6px);
+    margin-top: 10px;
+    transition: transform 0.1s, opacity 0.1s;
+}
+
+/* animação de pulo */
+.bola.pulando {
+    animation: pulo 0.55s cubic-bezier(0.33, 0, 0.66, 1);
+}
+
+.sombra.pulando {
+    animation: sombra-pulo 0.55s cubic-bezier(0.33, 0, 0.66, 1);
+}
+
+@keyframes pulo {
+    0% {
+        transform: translateY(0) scaleX(1) scaleY(1);
+    }
+
+    15% {
+        transform: translateY(6px) scaleX(1.07) scaleY(0.93);
+    }
+
+    45% {
+        transform: translateY(-90px) scaleX(1) scaleY(1);
+    }
+
+    75% {
+        transform: translateY(-90px) scaleX(1) scaleY(1);
+    }
+
+    90% {
+        transform: translateY(6px) scaleX(1.07) scaleY(0.93);
+    }
+
+    100% {
+        transform: translateY(0) scaleX(1) scaleY(1);
+    }
+}
+
+@keyframes sombra-pulo {
+    0% {
+        transform: scaleX(1);
+        opacity: 0.6;
+    }
+
+    45% {
+        transform: scaleX(0.4);
+        opacity: 0.2;
+    }
+
+    75% {
+        transform: scaleX(0.4);
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 0.6;
+    }
+}
+
+.dica {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.78rem;
+    margin-top: 28px;
+    letter-spacing: 0.05em;
+    transition: opacity 0.4s;
+}
+
+.dica.oculta {
+    opacity: 0;
+}

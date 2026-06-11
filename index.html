@@ -1,240 +1,112 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trionda – Bola Copa 2026</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: #1a1a2e;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    font-family: sans-serif;
-  }
-
-  h1, h3 {
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    opacity: 0.7;
-  }
-
-  .cena {
-    position: relative;
-    width: 260px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-  }
-
-  .bola {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    position: relative;
-    /* sombra interna para dar volume */
-    box-shadow:
-      inset -18px -18px 40px rgba(0,0,0,0.35),
-      inset 8px 8px 20px rgba(255,255,255,0.18);
-  }
-
-  /* SVG da bola ocupa 100% do container */
-  .bola svg {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    display: block;
-  }
-
-  /* sombra no chão */
-  .sombra {
-    width: 120px;
-    height: 20px;
-    background: rgba(0,0,0,0.45);
-    border-radius: 50%;
-    filter: blur(6px);
-    margin-top: 10px;
-    transition: transform 0.1s, opacity 0.1s;
-  }
-
-  /* animação de pulo */
-  .bola.pulando {
-    animation: pulo 0.55s cubic-bezier(0.33, 0, 0.66, 1);
-  }
-
-  .sombra.pulando {
-    animation: sombra-pulo 0.55s cubic-bezier(0.33, 0, 0.66, 1);
-  }
-
-  @keyframes pulo {
-    0%   { transform: translateY(0)     scaleX(1)    scaleY(1); }
-    15%  { transform: translateY(6px)   scaleX(1.07) scaleY(0.93); }
-    45%  { transform: translateY(-90px) scaleX(1)    scaleY(1); }
-    75%  { transform: translateY(-90px) scaleX(1)    scaleY(1); }
-    90%  { transform: translateY(6px)   scaleX(1.07) scaleY(0.93); }
-    100% { transform: translateY(0)     scaleX(1)    scaleY(1); }
-  }
-
-  @keyframes sombra-pulo {
-    0%   { transform: scaleX(1);   opacity: 0.6; }
-    45%  { transform: scaleX(0.4); opacity: 0.2; }
-    75%  { transform: scaleX(0.4); opacity: 0.2; }
-    100% { transform: scaleX(1);   opacity: 0.6; }
-  }
-
-  .dica {
-    color: rgba(255,255,255,0.4);
-    font-size: 0.78rem;
-    margin-top: 28px;
-    letter-spacing: 0.05em;
-    transition: opacity 0.4s;
-  }
-  .dica.oculta { opacity: 0; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trionda – Bola Copa 2026</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>Bola da copa PULANDO</h1>
-<h3>HAHAHAHA que eu consigo</h3>
+    <h1>Bola da copa PULANDO</h1>
+    <h3>HAHAHAHA que eu consigo</h3>
 
-<div class="cena" id="cena">
-  <div class="bola" id="bola">
-    <!--
+    <div class="cena" id="cena">
+        <div class="bola" id="bola">
+            <!--
       Trionda: fundo branco, 4 grandes painéis curvos
       Vermelho  = México / Canadá (maple leaf)
       Verde     = México (águia)
       Azul      = EUA (estrelas)
       Detalhes dourados no centro (triângulo de união)
     -->
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="circulo">
-          <circle cx="100" cy="100" r="96"/>
-        </clipPath>
-        <!-- brilho suave -->
-        <radialGradient id="brilho" cx="36%" cy="30%" r="55%">
-          <stop offset="0%"   stop-color="#fff" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <clipPath id="circulo">
+                        <circle cx="100" cy="100" r="96" />
+                    </clipPath>
+                    <!-- brilho suave -->
+                    <radialGradient id="brilho" cx="36%" cy="30%" r="55%">
+                        <stop offset="0%" stop-color="#fff" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
 
-      <!-- fundo branco -->
-      <circle cx="100" cy="100" r="96" fill="#f8f8f6"/>
+                <!-- fundo branco -->
+                <circle cx="100" cy="100" r="96" fill="#f8f8f6" />
 
-      <!-- === PAINEL VERMELHO (topo-esquerda) === -->
-      <path d="M100,4
+                <!-- === PAINEL VERMELHO (topo-esquerda) === -->
+                <path d="M100,4
                C75,4 52,14 36,30
                C22,44 14,62 10,82
-               L100,100 Z"
-            fill="#D0202A" clip-path="url(#circulo)"/>
+               L100,100 Z" fill="#D0202A" clip-path="url(#circulo)" />
 
-      <!-- === PAINEL VERDE (topo-direita) === -->
-      <path d="M100,4
+                <!-- === PAINEL VERDE (topo-direita) === -->
+                <path d="M100,4
                C125,4 148,14 164,30
                C178,44 186,62 190,82
-               L100,100 Z"
-            fill="#1A7A3C" clip-path="url(#circulo)"/>
+               L100,100 Z" fill="#1A7A3C" clip-path="url(#circulo)" />
 
-      <!-- === PAINEL AZUL (base-esquerda) === -->
-      <path d="M10,82
+                <!-- === PAINEL AZUL (base-esquerda) === -->
+                <path d="M10,82
                C6,102 8,124 18,142
                C30,162 50,178 74,188
-               L100,100 Z"
-            fill="#1B3F8E" clip-path="url(#circulo)"/>
+               L100,100 Z" fill="#1B3F8E" clip-path="url(#circulo)" />
 
-      <!-- === PAINEL VERMELHO 2 (base-direita) === -->
-      <path d="M190,82
+                <!-- === PAINEL VERMELHO 2 (base-direita) === -->
+                <path d="M190,82
                C194,102 192,124 182,142
                C170,162 150,178 126,188
-               L100,100 Z"
-            fill="#D0202A" clip-path="url(#circulo)"/>
+               L100,100 Z" fill="#D0202A" clip-path="url(#circulo)" />
 
-      <!-- === ÁREA CENTRAL (branca entre os painéis) === -->
-      <!-- pequenas separações brancas entre gomos -->
-      <path d="M100,4 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)"/>
-      <path d="M10,82 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)"/>
-      <path d="M190,82 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)"/>
-      <path d="M74,188 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)"/>
-      <path d="M126,188 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)"/>
+                <!-- === ÁREA CENTRAL (branca entre os painéis) === -->
+                <!-- pequenas separações brancas entre gomos -->
+                <path d="M100,4 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)" />
+                <path d="M10,82 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)" />
+                <path d="M190,82 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)" />
+                <path d="M74,188 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)" />
+                <path d="M126,188 L100,100" stroke="#f8f8f6" stroke-width="4" fill="none" clip-path="url(#circulo)" />
 
-      <!-- === TRIÂNGULO DOURADO CENTRAL === -->
-      <polygon points="100,68 72,115 128,115"
-               fill="none"
-               stroke="#C9970A"
-               stroke-width="2.5"
-               clip-path="url(#circulo)"/>
+                <!-- === TRIÂNGULO DOURADO CENTRAL === -->
+                <polygon points="100,68 72,115 128,115" fill="none" stroke="#C9970A" stroke-width="2.5"
+                    clip-path="url(#circulo)" />
 
-      <!-- ponto central dourado -->
-      <circle cx="100" cy="100" r="5" fill="#C9970A"/>
+                <!-- ponto central dourado -->
+                <circle cx="100" cy="100" r="5" fill="#C9970A" />
 
-      <!-- === ICONOGRAFIAS === -->
+                <!-- === ICONOGRAFIAS === -->
 
-      <!-- Estrela (EUA) – painel azul, base-esquerda -->
-      <g clip-path="url(#circulo)" opacity="0.55">
-        <!-- estrela de 5 pontas pequena -->
-        <polygon points="50,140 53,130 57,140 47,133 63,133"
-                 fill="#fff" transform="translate(-4,0)"/>
-      </g>
+                <!-- Estrela (EUA) – painel azul, base-esquerda -->
+                <g clip-path="url(#circulo)" opacity="0.55">
+                    <!-- estrela de 5 pontas pequena -->
+                    <polygon points="50,140 53,130 57,140 47,133 63,133" fill="#fff" transform="translate(-4,0)" />
+                </g>
 
-      <!-- Folha de bordo (Canadá) – painel vermelho topo-esquerda, simplificada -->
-      <g clip-path="url(#circulo)" opacity="0.5">
-        <text x="48" y="58" font-size="18" text-anchor="middle"
-              font-family="serif" fill="#fff">🍁</text>
-      </g>
+                <!-- Folha de bordo (Canadá) – painel vermelho topo-esquerda, simplificada -->
+                <g clip-path="url(#circulo)" opacity="0.5">
+                    <text x="48" y="58" font-size="18" text-anchor="middle" font-family="serif" fill="#fff">🍁</text>
+                </g>
 
-      <!-- Águia (México) – painel verde, símbolo simples -->
-      <g clip-path="url(#circulo)" opacity="0.5">
-        <text x="152" y="58" font-size="16" text-anchor="middle"
-              font-family="serif" fill="#fff">🦅</text>
-      </g>
+                <!-- Águia (México) – painel verde, símbolo simples -->
+                <g clip-path="url(#circulo)" opacity="0.5">
+                    <text x="152" y="58" font-size="16" text-anchor="middle" font-family="serif" fill="#fff">🦅</text>
+                </g>
 
-      <!-- borda da bola -->
-      <circle cx="100" cy="100" r="96" fill="none" stroke="#ccc" stroke-width="1.5"/>
+                <!-- borda da bola -->
+                <circle cx="100" cy="100" r="96" fill="none" stroke="#ccc" stroke-width="1.5" />
 
-      <!-- brilho -->
-      <circle cx="100" cy="100" r="96" fill="url(#brilho)"/>
-    </svg>
-  </div>
+                <!-- brilho -->
+                <circle cx="100" cy="100" r="96" fill="url(#brilho)" />
+            </svg>
+        </div>
 
-  <div class="sombra" id="sombra"></div>
-  <p class="dica" id="dica">clique para pular ⚽</p>
-</div>
+        <div class="sombra" id="sombra"></div>
+        <p class="dica" id="dica">clique para pular ⚽</p>
+    </div>
 
-<script>
-  const bola   = document.getElementById('bola');
-  const sombra = document.getElementById('sombra');
-  const dica   = document.getElementById('dica');
-  const cena   = document.getElementById('cena');
-  let em_acao  = false;
-
-  cena.addEventListener('click', () => {
-    if (em_acao) return;
-    em_acao = true;
-    dica.classList.add('oculta');
-
-    bola.classList.remove('pulando');
-    sombra.classList.remove('pulando');
-    void bola.offsetWidth; // força reflow para reiniciar animação
-
-    bola.classList.add('pulando');
-    sombra.classList.add('pulando');
-
-    setTimeout(() => {
-      bola.classList.remove('pulando');
-      sombra.classList.remove('pulando');
-      em_acao = false;
-    }, 560);
-  });
-</script>
-
+    <script src="script.js"></script>
 </body>
+
 </html>
